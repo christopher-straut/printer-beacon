@@ -1,6 +1,6 @@
 <?xml version="1.0" standalone="no"?>
 <!DOCTYPE service-group SYSTEM "avahi-service.dtd">
-<!-- Captured by printer-beacon 1.0.0 from 192.0.2.50. -->
+<!-- Captured by printer-beacon 1.0.1 from 192.0.2.50. -->
 <service-group>
   <name replace-wildcards="no">EPSON ET-8550 Series</name>
   <service>

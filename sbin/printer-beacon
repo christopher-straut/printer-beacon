@@ -30,7 +30,7 @@ from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field
 from xml.sax.saxutils import escape
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 PROG = "printer-beacon"
 
 AVAHI_DIR = "/etc/avahi"

@@ -154,7 +154,7 @@ The examples in this documentation use the ET-8550's default name,
 
 ## Installation
 
-Download `printer-beacon_1.0.0_all.deb` from the [Releases](../../releases)
+Download `printer-beacon_1.0.1_all.deb` from the [Releases](../../releases)
 page, or build the package yourself, as described in
 [Building the package](#building-the-package).
 
@@ -167,11 +167,11 @@ To create the beacon host as a Proxmox container, follow
 in place of step 1. The guide creates the container and installs the
 package, and then continues with step 2 below.
 
-1. Copy `printer-beacon_1.0.0_all.deb` to the beacon host, and install the
+1. Copy `printer-beacon_1.0.1_all.deb` to the beacon host, and install the
    package with apt:
 
    ```sh
-   apt install ./printer-beacon_1.0.0_all.deb
+   apt install ./printer-beacon_1.0.1_all.deb
    ```
 
 2. Run the setup:
@@ -278,7 +278,7 @@ dpkg-buildpackage -us -uc -b
 ```
 
 `make test` runs the unit tests and checks that the version numbers agree.
-`dpkg-buildpackage` writes `printer-beacon_1.0.0_all.deb` to the
+`dpkg-buildpackage` writes `printer-beacon_1.0.1_all.deb` to the
 parent folder. The GitHub Actions workflow in `.github/workflows/ci.yml`
 builds the package and checks the package with `lintian --pedantic` on every
 push to `main` and on every pull request.

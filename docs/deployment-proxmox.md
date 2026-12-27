@@ -59,10 +59,10 @@ connected to must carry the printer's VLAN tagged.
 
 The **CT Templates** upload in the Proxmox web interface accepts archive
 files, so first wrap the package in a tar archive. On the computer that
-holds `printer-beacon_1.0.0_all.deb`, run:
+holds `printer-beacon_1.0.1_all.deb`, run:
 
 ```sh
-tar -czf printer-beacon.tar.gz printer-beacon_1.0.0_all.deb
+tar -czf printer-beacon.tar.gz printer-beacon_1.0.1_all.deb
 ```
 
 Then copy the archive into the container:
@@ -94,7 +94,7 @@ The container must be able to reach the Debian mirrors during this step.
    ```sh
    cd /root
    apt update
-   apt install ./printer-beacon_1.0.0_all.deb
+   apt install ./printer-beacon_1.0.1_all.deb
    ```
 
 3. Run the setup, as described in step 2 of
