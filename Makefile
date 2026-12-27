@@ -2,8 +2,9 @@
 #
 # Targets:
 #
-#   make test    run the unit tests, check the monitor script's syntax, and
-#                check that the version numbers agree
+#   make test    run the unit tests, check the monitor script's syntax,
+#                check that the version numbers agree, and test the
+#                release script
 #
 # There is nothing to compile. During a package build, debhelper runs
 # `make test` before installing the files listed in
@@ -12,7 +13,9 @@
 # The version lives in the top entry of debian/changelog. `make test` checks
 # that the VERSION constant in sbin/printer-beacon, the manual page and the
 # package file names in the documentation carry the changelog version. The
-# unit tests check the version in the service file in tests/.
+# unit tests check the version in the service file in tests/. The last
+# step runs the script of the CI's release job with a stand-in for gh
+# (.github/scripts/draft-release-test.sh).
 VERSION := $(shell head -1 debian/changelog | grep -o '[0-9][0-9.]*' | head -1)
 
 .PHONY: all test
@@ -30,3 +33,4 @@ test:
 	  [ "$$name" = "printer-beacon_$(VERSION)_all.deb" ] || \
 	    { echo "$$name in the documentation does not match debian/changelog ($(VERSION))"; exit 1; }; \
 	done
+	sh .github/scripts/draft-release-test.sh
